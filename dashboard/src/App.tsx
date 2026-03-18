@@ -48,10 +48,6 @@ function scoreColor(n: number) {
   return 'text-red-500'
 }
 
-function openLink(url: string) {
-  window.open(url, '_blank', 'noopener,noreferrer')
-}
-
 // ── shared ui ─────────────────────────────────────────────────────────────────
 
 function StatCard({ label, value }: { label: string; value: string | number }) {
@@ -77,12 +73,14 @@ function ScorePill({ score, verdict }: { score: number; verdict: Evaluation['ver
 
 function ViewButton({ url }: { url: string }) {
   return (
-    <button
-      onClick={() => openLink(url)}
-      className="text-xs font-medium text-blue-600 hover:text-blue-800 hover:underline cursor-pointer"
+    <a
+      href={url}
+      target="_blank"
+      rel="noopener noreferrer"
+      className="text-xs font-medium text-blue-600 hover:text-blue-800 hover:underline"
     >
       View listing →
-    </button>
+    </a>
   )
 }
 

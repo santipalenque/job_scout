@@ -34,6 +34,19 @@ def run():
 
     JobEvaluatorCrew().crew(jobs=jobs, profile=profile).kickoff()
 
+    # Guarantee URLs are correct — LLMs sometimes drop them
+    url_map = {(j["title"].lower(), j["company"].lower()): j["url"] for j in jobs}
+    url_by_title = {j["title"].lower(): j["url"] for j in jobs}
+    if os.path.exists("jobs_evaluated.json"):
+        with open("jobs_evaluated.json", encoding="utf-8") as f:
+            result = json.load(f)
+        for ev in result.get("evaluations", []):
+            if not ev.get("url"):
+                key = (ev["title"].lower(), ev["company"].lower())
+                ev["url"] = url_map.get(key) or url_by_title.get(ev["title"].lower(), "")
+        with open("jobs_evaluated.json", "w", encoding="utf-8") as f:
+            json.dump(result, f, ensure_ascii=False, indent=2)
+
     print("\n✅ Evaluación completada.")
 
     if os.path.exists("jobs_evaluated.json"):
