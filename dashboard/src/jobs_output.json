@@ -1,0 +1,276 @@
+{
+  "search_date": "2024-03-18",
+  "total": 19,
+  "jobs": [
+    {
+      "title": "Senior Frontend Engineer",
+      "company": "CyberCoders",
+      "url": "https://www.linkedin.com/jobs/view/senior-frontend-engineer-at-cybercoders-4383614730",
+      "source": "LinkedIn",
+      "technologies": [
+        "React",
+        "TypeScript"
+      ],
+      "salary": "No especificado",
+      "remote": true,
+      "posted_date": "2024-03-16",
+      "description": "Posición completamente remota para Senior Frontend Engineer con especialización en tecnologías modernas web."
+    },
+    {
+      "title": "Frontend Engineering Manager",
+      "company": "Cast & Crew",
+      "url": "https://www.linkedin.com/jobs/view/frontend-engineering-manager-at-cast-crew-4375783012",
+      "source": "LinkedIn",
+      "technologies": [
+        "Frontend web technologies"
+      ],
+      "salary": "No especificado",
+      "remote": true,
+      "posted_date": "2024-03-17",
+      "description": "Backstage busca Frontend Engineering Manager para liderar y hacer crecer el equipo de frontend web."
+    },
+    {
+      "title": "Senior Frontend Engineer",
+      "company": "Workweek",
+      "url": "https://remotive.com/remote/jobs/software-development/senior-frontend-engineer-3528813",
+      "source": "Remotive",
+      "technologies": [
+        "React",
+        "TypeScript"
+      ],
+      "salary": "No especificado",
+      "remote": true,
+      "posted_date": "2024-03-17",
+      "description": "Requiere 6+ años de experiencia con especialización profunda en React y TypeScript moderno, construyendo aplicaciones web complejas con estado pesado."
+    },
+    {
+      "title": "Senior Frontend Engineer",
+      "company": "Remedio",
+      "url": "https://remotive.com/remote/jobs/software-development/senior-frontend-engineer-3356262",
+      "source": "Remotive",
+      "technologies": [
+        "React",
+        "TypeScript",
+        "Tailwind",
+        "WebSockets"
+      ],
+      "salary": "No especificado",
+      "remote": true,
+      "posted_date": "2024-03-17",
+      "description": "Requiere 4+ años de competencia en ingeniería frontend usando React.js, TypeScript y bibliotecas relacionadas."
+    },
+    {
+      "title": "Senior Frontend Engineer",
+      "company": "Seek",
+      "url": "https://remotive.com/remote/jobs/software-development/senior-frontend-engineer-3359267",
+      "source": "Remotive",
+      "technologies": [
+        "React",
+        "TypeScript"
+      ],
+      "salary": "No especificado",
+      "remote": true,
+      "posted_date": "2024-03-17",
+      "description": "5+ años de experiencia en desarrollo frontend, con fuerte enfoque en React y TypeScript en ambientes de producción empresarial."
+    },
+    {
+      "title": "Senior Front-End Engineer",
+      "company": "Goodwin",
+      "url": "https://remotive.com/remote/jobs/software-development/senior-front-end-engineer-3982872",
+      "source": "Remotive",
+      "technologies": [
+        "React",
+        "TypeScript",
+        "Next.js"
+      ],
+      "salary": "No especificado",
+      "remote": true,
+      "posted_date": "2024-03-17",
+      "description": "8+ años de experiencia comprobada en desarrollo front-end con profunda competencia en React 18, TypeScript y Next.js."
+    },
+    {
+      "title": "Senior Frontend Engineer",
+      "company": "TravelLocal",
+      "url": "https://remotive.com/remote/jobs/software-development/senior-frontend-engineer-3976466",
+      "source": "Remotive",
+      "technologies": [
+        "React",
+        "TypeScript",
+        "Next.js"
+      ],
+      "salary": "No especificado",
+      "remote": true,
+      "posted_date": "2024-03-17",
+      "description": "Habilidades sólidas con React y TypeScript, escribiendo código limpio y mantenible, con experiencia sólida en Next.js."
+    },
+    {
+      "title": "Frontend Senior Engineering Manager",
+      "company": "DEUNA",
+      "url": "https://remotive.com/remote/jobs/software-development/frontend-senior-engineering-manager-3528020",
+      "source": "Remotive",
+      "technologies": [
+        "React",
+        "Next.js",
+        "TypeScript"
+      ],
+      "salary": "No especificado",
+      "remote": true,
+      "posted_date": "2024-03-17",
+      "description": "Experiencia comprobada como Senior Engineering Manager con profunda experiencia en React, Next.js y TypeScript."
+    },
+    {
+      "title": "Frontend Engineering Manager",
+      "company": "DEUNA",
+      "url": "https://remotive.com/remote/jobs/software-development/frontend-engineering-manager-3528018",
+      "source": "Remotive",
+      "technologies": [
+        "Frontend",
+        "React"
+      ],
+      "salary": "No especificado",
+      "remote": true,
+      "posted_date": "2024-03-17",
+      "description": "Buscan Frontend Engineering Manager para liderar el desarrollo de aplicaciones web modernas y escalables."
+    },
+    {
+      "title": "Experienced Full-Stack React and Python Developer",
+      "company": "No especificada",
+      "url": "https://remotive.com/remote/jobs/software-development/experienced-full-stack-react-and-python-developer-3801476",
+      "source": "Remotive",
+      "technologies": [
+        "React",
+        "Python"
+      ],
+      "salary": "No especificado",
+      "remote": true,
+      "posted_date": "2024-03-17",
+      "description": "Buscan ingeniero full-stack senior que pueda tomar propiedad de características end-to-end y trabajar efectivamente en ambiente de desarrollo asistido por AI."
+    },
+    {
+      "title": "Founding Full Stack Engineer",
+      "company": "Jack & Jill",
+      "url": "https://remotive.com/remote/jobs/software-development/founding-full-stack-engineer-3886663",
+      "source": "Remotive",
+      "technologies": [
+        "Python",
+        "React"
+      ],
+      "salary": "No especificado",
+      "remote": true,
+      "posted_date": "2024-03-17",
+      "description": "Diseñar e implementar backends robustos en Python y frontends React para hacer complejas cadenas de suministro más simples."
+    },
+    {
+      "title": "Full-Stack Engineer",
+      "company": "Keebler Health",
+      "url": "https://remotive.com/remote/jobs/software-development/full-stack-engineer-3324975",
+      "source": "Remotive",
+      "technologies": [
+        "Python",
+        "React"
+      ],
+      "salary": "No especificado",
+      "remote": true,
+      "posted_date": "2024-03-17",
+      "description": "Fuerte experiencia construyendo aplicaciones full-stack con Python en el backend y React en el frontend."
+    },
+    {
+      "title": "Internal Full Stack Engineer",
+      "company": "Huron",
+      "url": "https://remotive.com/remote/jobs/software-development/internal-full-stack-engineer-3956692",
+      "source": "Remotive",
+      "technologies": [
+        "React",
+        "JavaScript",
+        "TypeScript",
+        "Python"
+      ],
+      "salary": "No especificado",
+      "remote": true,
+      "posted_date": "2024-03-16",
+      "description": "Fuerte competencia en React y JavaScript/TypeScript con experiencia en Python."
+    },
+    {
+      "title": "Senior Frontend Engineer (React)",
+      "company": "No especificada",
+      "url": "https://javascript.jobs/job/senior-frontend-engineer-react-36",
+      "source": "JavaScript.jobs",
+      "technologies": [
+        "React"
+      ],
+      "salary": "No especificado",
+      "remote": true,
+      "posted_date": "2024-03-16",
+      "description": "Posición full-time para Senior Frontend Engineer especializado en React."
+    },
+    {
+      "title": "Senior Frontend Engineer",
+      "company": "LiveKit",
+      "url": "https://www.realworkfromanywhere.com/jobs/senior-frontend-engineer-livekit-cloud-livekit-4690",
+      "source": "Real Work From Anywhere",
+      "technologies": [
+        "Frontend"
+      ],
+      "salary": "No especificado",
+      "remote": true,
+      "posted_date": "2024-03-18",
+      "description": "Posición reciente para Senior Frontend Engineer en LiveKit Cloud."
+    },
+    {
+      "title": "Frontend Engineering Manager",
+      "company": "Databricks Inc.",
+      "url": "https://www.ziprecruiter.com/c/Databricks-Inc./Job/Frontend-Engineering-Manager--AI-First-Lakeflow-Designer/-in-Seattle,WA?jid=aec38db4f5364d52",
+      "source": "ZipRecruiter",
+      "technologies": [
+        "AI",
+        "Frontend"
+      ],
+      "salary": "No especificado",
+      "remote": true,
+      "posted_date": "2024-03-14",
+      "description": "Frontend Engineering Manager para AI-First Lakeflow Designer en empresa líder de datos."
+    },
+    {
+      "title": "Full Stack Python Engineer",
+      "company": "Bayside Solutions",
+      "url": "https://www.dice.com/job-detail/81216eeb-ed56-49bf-a97a-32696de768e4",
+      "source": "Dice",
+      "technologies": [
+        "Python"
+      ],
+      "salary": "$148,720",
+      "remote": true,
+      "posted_date": "2024-03-13",
+      "description": "Buscan ingeniero full-stack Python práctico para ayudar a construir y desarrollar aplicaciones."
+    },
+    {
+      "title": "Full Stack Engineer",
+      "company": "Creative Chaos",
+      "url": "https://www.ziprecruiter.com/c/Creative-Chaos/Job/Full-Stack-Engineer-Python+React/-in-Remote,US?jid=9c6c8d5ef7c8bc87",
+      "source": "ZipRecruiter",
+      "technologies": [
+        "Python",
+        "React"
+      ],
+      "salary": "No especificado",
+      "remote": true,
+      "posted_date": "2024-02-27",
+      "description": "Como Full Stack Engineer, trabajarás con Python y React en ambiente completamente remoto."
+    },
+    {
+      "title": "Senior Frontend Engineer",
+      "company": "Chess.com",
+      "url": "https://ats.rippling.com/en-US/chess/jobs/e40d4b94-7a3b-4457-8b50-cdd39f842ec9",
+      "source": "Chess.com",
+      "technologies": [
+        "React",
+        "TypeScript",
+        "JavaScript"
+      ],
+      "salary": "No especificado",
+      "remote": true,
+      "posted_date": "2026-03-18",
+      "description": "Senior Frontend Engineer at Chess.com — one of the world's largest chess platforms with 150M+ users. Building high-performance, scalable web experiences for a global audience."
+    }
+  ]
+}

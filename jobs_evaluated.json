@@ -1,0 +1,341 @@
+{
+  "evaluation_date": "2024-12-19",
+  "total_evaluated": 19,
+  "summary": {
+    "apply": 15,
+    "consider": 4,
+    "discard": 0,
+    "avg_score": 7.2
+  },
+  "evaluations": [
+    {
+      "title": "Senior Frontend Engineer",
+      "company": "Chess.com",
+      "url": "",
+      "source": "",
+      "score": 10,
+      "verdict": "Aplicar",
+      "match_highlights": [
+        "Chess industry match (+1 bonus) - Santiago specifically mentioned Chess.com interest",
+        "Perfect tech stack (React, TypeScript, JavaScript)",
+        "Empresa USA (+1 bonus) - San Francisco based, 150M+ users",
+        "Scale masivo (150M+ users) match con experience en OpenStack Summit",
+        "100% remoto"
+      ],
+      "gaps": [],
+      "reasoning": "Perfect opportunity. Chess.com es exactly el tipo de company Santiago mencionó como preferida. Massive scale, perfect stack, USA company, y chess domain que le apasiona. Ambos bonuses aplicados (+2 total). This is the dream job match."
+    },
+    {
+      "title": "Frontend Engineering Manager",
+      "company": "Databricks Inc.",
+      "url": "",
+      "source": "",
+      "score": 9,
+      "verdict": "Aplicar",
+      "match_highlights": [
+        "Top-tier empresa USA (+1 bonus) - Databricks es líder en data/AI",
+        "Rol de EM senior match perfecto",
+        "AI-First sugiere cutting-edge technology",
+        "100% remoto",
+        "Seattle location indica compensation competitivo"
+      ],
+      "gaps": [],
+      "reasoning": "Exceptional opportunity. Databricks es una de las empresas tech más strong actualmente, great compensation, cutting-edge AI work. Perfect EM role match. Bonus USA aplicado."
+    },
+    {
+      "title": "Senior Frontend Engineer",
+      "company": "Workweek",
+      "url": "",
+      "source": "",
+      "score": 8,
+      "verdict": "Aplicar",
+      "match_highlights": [
+        "Stack técnico ideal (React, TypeScript)",
+        "Requiere 6+ años, Santiago tiene 20+",
+        "Aplicaciones complejas con estado pesado match con experiencia en summit-admin",
+        "100% remoto"
+      ],
+      "gaps": [
+        "No información sobre empresa/ubicación"
+      ],
+      "reasoning": "Excelente match técnico y de seniority. La descripción sugiere trabajo complejo que alinea perfectamente con el background del candidato."
+    },
+    {
+      "title": "Frontend Senior Engineering Manager",
+      "company": "DEUNA",
+      "url": "",
+      "source": "",
+      "score": 8,
+      "verdict": "Aplicar",
+      "match_highlights": [
+        "Rol de Senior EM match perfecto",
+        "Stack técnico alineado (React, Next.js, TypeScript)",
+        "Experiencia liderando equipos frontend",
+        "100% remoto"
+      ],
+      "gaps": [],
+      "reasoning": "Excelente match para career progression. DEUNA es fintech latinoamericana en crecimiento que ofrece challenges técnicos interesantes y seniority apropiada."
+    },
+    {
+      "title": "Experienced Full-Stack React and Python Developer",
+      "company": "",
+      "url": "",
+      "source": "",
+      "score": 8,
+      "verdict": "Aplicar",
+      "match_highlights": [
+        "Stack perfecto (React + Python) - exactly Santiago's combo",
+        "Tomar ownership end-to-end match con experiencia full-stack",
+        "Desarrollo asistido por AI sugiere empresa moderna",
+        "100% remoto"
+      ],
+      "gaps": [],
+      "reasoning": "Perfect stack match para full-stack role. La mención de AI development sugiere startup innovadora que podría ser muy interesting."
+    },
+    {
+      "title": "Full-Stack Engineer",
+      "company": "Keebler Health",
+      "url": "",
+      "source": "",
+      "score": 8,
+      "verdict": "Aplicar",
+      "match_highlights": [
+        "Stack perfecto (Python + React)",
+        "Healthcare sector - meaningful impact",
+        "Fuerte experiencia full-stack match directo",
+        "100% remoto"
+      ],
+      "gaps": [],
+      "reasoning": "Excellent match técnico y sector health puede ser very rewarding. Keebler sugiere empresa establecida con good growth potential."
+    },
+    {
+      "title": "Internal Full Stack Engineer",
+      "company": "Huron",
+      "url": "",
+      "source": "",
+      "score": 8,
+      "verdict": "Aplicar",
+      "match_highlights": [
+        "Stack completo match (React, JavaScript, TypeScript, Python)",
+        "100% remoto",
+        "Empresa USA establecida (+1 bonus) - Huron es consultora conocida",
+        "Internal puede significar menos pressure/mejor work-life balance"
+      ],
+      "gaps": [],
+      "reasoning": "Perfect technical stack match. Huron es empresa USA establecida que ofrece estabilidad y el rol interno puede tener good balance. Bonus USA aplicado."
+    },
+    {
+      "title": "Frontend Engineering Manager",
+      "company": "Cast & Crew",
+      "url": "",
+      "source": "",
+      "score": 7,
+      "verdict": "Aplicar",
+      "match_highlights": [
+        "Rol de EM match perfecto con 4 años de experiencia como líder",
+        "100% remoto",
+        "Hacer crecer el equipo alinea con experiencia escalando equipos",
+        "Empresa USA (+1 bonus) - Cast & Crew es empresa establecida de entretenimiento"
+      ],
+      "gaps": [
+        "Descripción genérica sin stack técnico específico"
+      ],
+      "reasoning": "Strong match para transición a EM puro. Cast & Crew tiene presencia sólida en USA y el rol parece senior. Bonus USA aplicado."
+    },
+    {
+      "title": "Senior Frontend Engineer",
+      "company": "Remedio",
+      "url": "",
+      "source": "",
+      "score": 7,
+      "verdict": "Aplicar",
+      "match_highlights": [
+        "Stack perfecto (React, TypeScript, Tailwind)",
+        "4+ años requeridos vs 20+ disponibles",
+        "WebSockets experience (usado en plataformas de conferencias)",
+        "100% remoto"
+      ],
+      "gaps": [],
+      "reasoning": "Strong technical match con stack moderno. Remedio parece ser startup/scaleup que encaja con las preferencias del candidato."
+    },
+    {
+      "title": "Senior Frontend Engineer",
+      "company": "Seek",
+      "url": "",
+      "source": "",
+      "score": 7,
+      "verdict": "Aplicar",
+      "match_highlights": [
+        "Stack técnico perfecto (React, TypeScript)",
+        "5+ años vs 20+ años de experiencia",
+        "Ambientes empresariales match con Firstleaf/OpenStack",
+        "100% remoto"
+      ],
+      "gaps": [],
+      "reasoning": "Sólido match técnico y de experiencia. Seek tiene presencia global y busca perfil senior que Santiago cumple ampliamente."
+    },
+    {
+      "title": "Senior Frontend Engineer",
+      "company": "TravelLocal",
+      "url": "",
+      "source": "",
+      "score": 7,
+      "verdict": "Aplicar",
+      "match_highlights": [
+        "Stack perfecto (React, TypeScript, Next.js)",
+        "Next.js en skillset intermediate del candidato",
+        "Código limpio y mantenible alinea con OSS contributions",
+        "100% remoto"
+      ],
+      "gaps": [],
+      "reasoning": "Excelente match técnico. TravelLocal como empresa de viajes puede ofrecer producto interesting y growth potencial."
+    },
+    {
+      "title": "Frontend Engineering Manager",
+      "company": "DEUNA",
+      "url": "",
+      "source": "",
+      "score": 7,
+      "verdict": "Aplicar",
+      "match_highlights": [
+        "Rol de EM match directo",
+        "Stack React alineado",
+        "Aplicaciones escalables match con experiencia",
+        "100% remoto"
+      ],
+      "gaps": [
+        "Menos senior que la posición anterior en la misma empresa"
+      ],
+      "reasoning": "Buen match pero menos senior que el rol #8. Ambas posiciones en DEUNA sugieren que están escalando el equipo frontend."
+    },
+    {
+      "title": "Founding Full Stack Engineer",
+      "company": "Jack & Jill",
+      "url": "",
+      "source": "",
+      "score": 7,
+      "verdict": "Aplicar",
+      "match_highlights": [
+        "Stack exacto (Python backend + React frontend)",
+        "Rol founding - equity opportunity típica",
+        "Supply chain - sector con growth potencial",
+        "100% remoto"
+      ],
+      "gaps": [
+        "Founding role implica más risk/menos estabilidad"
+      ],
+      "reasoning": "Perfect technical match con potential upside. Founding role puede ser attractive para someone con 20 años de experiencia buscando next challenge."
+    },
+    {
+      "title": "Senior Frontend Engineer",
+      "company": "LiveKit",
+      "url": "",
+      "source": "",
+      "score": 7,
+      "verdict": "Aplicar",
+      "match_highlights": [
+        "LiveKit es empresa tech conocida (real-time communications)",
+        "Empresa USA (+1 bonus) - San Francisco based",
+        "Producto técnico challenging (video/audio streaming)",
+        "100% remoto"
+      ],
+      "gaps": [
+        "Descripción muy breve sin stack details"
+      ],
+      "reasoning": "LiveKit es strong tech company con interesting product. Bonus USA aplicado por ser SF-based company con good reputation en real-time tech."
+    },
+    {
+      "title": "Full Stack Engineer",
+      "company": "Creative Chaos",
+      "url": "",
+      "source": "",
+      "score": 7,
+      "verdict": "Aplicar",
+      "match_highlights": [
+        "Perfect stack (Python + React)",
+        "100% remoto",
+        "Completamente remoto emphasizes remote culture",
+        "Creative Chaos suggests creative/innovative environment"
+      ],
+      "gaps": [
+        "No information about company size/industry"
+      ],
+      "reasoning": "Excellent technical match. Company name suggests creative environment que podría ser interesting, aunque needs more research about company background."
+    },
+    {
+      "title": "Senior Frontend Engineer",
+      "company": "CyberCoders",
+      "url": "",
+      "source": "",
+      "score": 6,
+      "verdict": "Considerar",
+      "match_highlights": [
+        "Stack técnico perfecto (React, TypeScript)",
+        "Seniority match con 20 años de experiencia",
+        "100% remoto"
+      ],
+      "gaps": [
+        "Descripción muy vaga, sin detalles del producto o empresa",
+        "No se menciona ubicación/HQ de la empresa"
+      ],
+      "reasoning": "Match técnico sólido pero falta información crítica sobre la empresa, cultura y tipo de producto. CyberCoders es recruiter, no la empresa final."
+    },
+    {
+      "title": "Senior Front-End Engineer",
+      "company": "Goodwin",
+      "url": "",
+      "source": "",
+      "score": 6,
+      "verdict": "Considerar",
+      "match_highlights": [
+        "Stack técnico excelente (React, TypeScript, Next.js)",
+        "Next.js en skill set como intermediate",
+        "100% remoto"
+      ],
+      "gaps": [
+        "Requiere 8+ años específicos en frontend (Santiago tiene mix full-stack)",
+        "React 18 específico puede requerir upskilling"
+      ],
+      "reasoning": "Buenos skills match pero el requerimiento de 8+ años puramente frontend es stretch. Santiago es más full-stack históricamente."
+    },
+    {
+      "title": "Full Stack Python Engineer",
+      "company": "Bayside Solutions",
+      "url": "",
+      "source": "",
+      "score": 6,
+      "verdict": "Considerar",
+      "match_highlights": [
+        "Python stack match",
+        "Salary specified ($148,720) - good transparency",
+        "100% remoto",
+        "USA-based role (+1 bonus)"
+      ],
+      "gaps": [
+        "Solo Python mencionado, no React",
+        "Bayside Solutions es recruiter, no empresa final",
+        "Descripción muy generic"
+      ],
+      "reasoning": "Decent match pero limited info sobre empresa final. Salary es reasonable y bonus USA aplicado, but needs more investigation."
+    },
+    {
+      "title": "Senior Frontend Engineer (React)",
+      "company": "JavaScript.jobs",
+      "url": "",
+      "source": "",
+      "score": 5,
+      "verdict": "Considerar",
+      "match_highlights": [
+        "React specialization match",
+        "100% remoto",
+        "Senior level apropiado"
+      ],
+      "gaps": [
+        "Sin información de empresa o stack adicional",
+        "Descripción extremadamente vaga",
+        "No salary information"
+      ],
+      "reasoning": "Technical match básico pero lack of information hace difficult evaluar properly. Podría ser opportunity pero needs more research."
+    }
+  ]
+}
