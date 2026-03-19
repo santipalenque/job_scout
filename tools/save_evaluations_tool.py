@@ -5,15 +5,15 @@ import json
 
 class SaveEvaluationsInput(BaseModel):
     data: str = Field(
-        description="JSON string con las evaluaciones de las ofertas de trabajo"
+        description="JSON string with the job listing evaluations"
     )
 
 
 class SaveEvaluationsTool(BaseTool):
     name: str = "SaveEvaluationsTool"
     description: str = (
-        "Guarda las evaluaciones de ofertas de trabajo en jobs_evaluated.json. "
-        "Recibe un JSON string con la lista de evaluaciones."
+        "Saves job listing evaluations to jobs_evaluated.json. "
+        "Receives a JSON string with the list of evaluations."
     )
     args_schema: type[BaseModel] = SaveEvaluationsInput
 
@@ -26,13 +26,13 @@ class SaveEvaluationsTool(BaseTool):
                 json.dump(parsed, f, ensure_ascii=False, indent=2)
 
             count = len(parsed.get("evaluations", []))
-            return f"✅ Evaluaciones guardadas en {output_path} ({count} ofertas evaluadas)."
+            return f"✅ Evaluations saved to {output_path} ({count} listings evaluated)."
 
         except json.JSONDecodeError as e:
             output_path = "jobs_evaluated_raw.txt"
             with open(output_path, "w", encoding="utf-8") as f:
                 f.write(data)
-            return f"⚠️ No se pudo parsear como JSON. Guardado en {output_path}. Error: {e}"
+            return f"⚠️ Could not parse as JSON. Saved to {output_path}. Error: {e}"
 
         except Exception as e:
-            return f"❌ Error al guardar: {str(e)}"
+            return f"❌ Error saving file: {str(e)}"

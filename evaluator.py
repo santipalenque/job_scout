@@ -17,15 +17,15 @@ class JobEvaluatorCrew:
         evaluator = Agent(
             role="Job Fit Evaluator",
             goal=(
-                "Evaluar cada oferta de trabajo contra el perfil del candidato y "
-                "devolver un score del 1 al 10 con justificación clara y accionable."
+                "Evaluate each job listing against the candidate's profile and "
+                "return a score from 1 to 10 with clear, actionable justification."
             ),
             backstory=(
-                "Sos un recruiter técnico senior con 15 años de experiencia en el mercado tech global. "
-                "Conocés a fondo qué buscan las empresas en roles de Engineering Manager y "
-                "Senior/Staff Frontend Engineer. Sos directo, honesto y tus evaluaciones "
-                "ayudan a los candidatos a priorizar dónde invertir su tiempo. "
-                "Nunca inflás scores — si hay gaps reales, los decís claramente."
+                "You are a senior technical recruiter with 15 years of experience in the global tech market. "
+                "You know deeply what companies look for in Engineering Manager and "
+                "Senior/Staff Frontend Engineer roles. You are direct, honest, and your evaluations "
+                "help candidates prioritize where to invest their time. "
+                "Never inflate scores — if there are real gaps, say so clearly."
             ),
             llm=llm,
             verbose=True,
@@ -34,12 +34,12 @@ class JobEvaluatorCrew:
         formatter = Agent(
             role="Evaluation Data Formatter",
             goal=(
-                "Tomar las evaluaciones del Job Fit Evaluator y estructurarlas en JSON "
-                "limpio y consistente, luego guardarlas con SaveEvaluationsTool."
+                "Take the evaluations from the Job Fit Evaluator and structure them into clean, "
+                "consistent JSON, then save them with SaveEvaluationsTool."
             ),
             backstory=(
-                "Sos meticuloso con los datos. Transformás evaluaciones en texto "
-                "a registros JSON estructurados sin perder información."
+                "You are meticulous with data. You transform text evaluations "
+                "into structured JSON records without losing any information."
             ),
             tools=[save_tool],
             llm=llm,
@@ -51,75 +51,75 @@ class JobEvaluatorCrew:
 
         evaluate_task = Task(
             description=(
-                "Evaluá cada una de estas ofertas de trabajo contra el perfil del candidato.\n\n"
-                "## PERFIL DEL CANDIDATO\n"
+                "Evaluate each of these job listings against the candidate's profile.\n\n"
+                "## CANDIDATE PROFILE\n"
                 f"{profile_str}\n\n"
-                "## OFERTAS A EVALUAR\n"
+                "## LISTINGS TO EVALUATE\n"
                 f"{jobs_str}\n\n"
-                "Para cada oferta, producí una evaluación con:\n"
-                "- **score**: número del 1 al 10\n"
-                "- **verdict**: 'Aplicar' / 'Considerar' / 'Descartar'\n"
-                "  - Aplicar: score >= 7\n"
-                "  - Considerar: score 5-6\n"
-                "  - Descartar: score <= 4\n"
-                "- **match_highlights**: lista de 2-4 puntos donde el candidato encaja bien\n"
-                "- **gaps**: lista de 1-3 gaps reales (vacíos de skills, experiencia, etc). Si no hay gaps, lista vacía\n"
-                "- **reasoning**: 2-3 oraciones explicando el score\n\n"
-                "Criterios de scoring base:\n"
-                "- Match de stack técnico (React, TypeScript, Python, etc)\n"
-                "- Match de seniority y tipo de rol (IC vs EM)\n"
-                "- Años de experiencia requeridos vs disponibles\n"
-                "- Si es 100% remoto\n"
-                "- Potencial de growth / calidad de la empresa\n\n"
-                "## BONIFICACIONES DE SCORE (aplicar sobre el score base)\n"
-                "+1 punto si la empresa es de **USA** (mercado preferido del candidato — tiene LLC en Wyoming, "
-                "experiencia laboral con empresas USA desde 2012, afinidad cultural). "
-                "Indicadores: empresa con HQ en USA, menciona USD salary, equipo en USA.\n\n"
-                "+1 punto si la empresa es del sector **videojuegos / gaming / chess** "
-                "(pasión personal del candidato — Chess.com es ejemplo directo). "
-                "Indicadores: gaming studio, chess platform, esports, game engine, interactive entertainment.\n\n"
-                "Estas bonificaciones pueden acumularse (máximo +2). El score final no puede superar 10.\n"
-                "Cuando apliques un bonus, mencionalo explícitamente en match_highlights.\n\n"
-                "Sé honesto. No inflés scores base. Un 10 es excepcional."
+                "For each listing, produce an evaluation with:\n"
+                "- **score**: number from 1 to 10\n"
+                "- **verdict**: 'Apply' / 'Consider' / 'Discard'\n"
+                "  - Apply: score >= 7\n"
+                "  - Consider: score 5-6\n"
+                "  - Discard: score <= 4\n"
+                "- **match_highlights**: list of 2-4 points where the candidate is a strong fit\n"
+                "- **gaps**: list of 1-3 real gaps (skills, experience, etc). Empty list if none\n"
+                "- **reasoning**: 2-3 sentences explaining the score\n\n"
+                "Base scoring criteria:\n"
+                "- Technical stack match (React, TypeScript, Python, etc)\n"
+                "- Seniority and role type match (IC vs EM)\n"
+                "- Required years of experience vs available\n"
+                "- Whether it is 100% remote\n"
+                "- Growth potential / company quality\n\n"
+                "## SCORE BONUSES (apply on top of the base score)\n"
+                "+1 point if the company is based in the **USA** (candidate's preferred market — has LLC in Wyoming, "
+                "has worked with US companies since 2012, strong cultural affinity). "
+                "Indicators: US-headquartered company, mentions USD salary, US-based team.\n\n"
+                "+1 point if the company is in the **video games / gaming / chess** sector "
+                "(candidate's personal passion — Chess.com is a direct example). "
+                "Indicators: gaming studio, chess platform, esports, game engine, interactive entertainment.\n\n"
+                "Bonuses can stack (max +2). Final score cannot exceed 10.\n"
+                "When applying a bonus, mention it explicitly in match_highlights.\n\n"
+                "Be honest. Do not inflate base scores. A 10 is exceptional."
             ),
             expected_output=(
-                "Una evaluación completa para cada oferta con score, verdict, "
-                "match_highlights, gaps y reasoning."
+                "A complete evaluation for each listing with score, verdict, "
+                "match_highlights, gaps, and reasoning."
             ),
             agent=evaluator,
         )
 
         format_task = Task(
             description=(
-                "Tomá todas las evaluaciones y guardalas con SaveEvaluationsTool.\n\n"
-                "El JSON debe tener esta estructura exacta:\n"
+                "Take all evaluations and save them with SaveEvaluationsTool.\n\n"
+                "The JSON must have this exact structure:\n"
                 "{\n"
-                '  "evaluation_date": "<fecha de hoy>",\n'
-                '  "total_evaluated": <número>,\n'
+                '  "evaluation_date": "<today\'s date>",\n'
+                '  "total_evaluated": <number>,\n'
                 '  "summary": {\n'
-                '    "apply": <count de Aplicar>,\n'
-                '    "consider": <count de Considerar>,\n'
-                '    "discard": <count de Descartar>,\n'
-                '    "avg_score": <promedio con 1 decimal>\n'
+                '    "apply": <count of Apply>,\n'
+                '    "consider": <count of Consider>,\n'
+                '    "discard": <count of Discard>,\n'
+                '    "avg_score": <average with 1 decimal>\n'
                 "  },\n"
                 '  "evaluations": [\n'
                 "    {\n"
-                '      "title": "<título del trabajo>",\n'
-                '      "company": "<empresa>",\n'
+                '      "title": "<job title>",\n'
+                '      "company": "<company>",\n'
                 '      "url": "<url>",\n'
-                '      "source": "<fuente>",\n'
+                '      "source": "<source>",\n'
                 '      "score": <1-10>,\n'
-                '      "verdict": "Aplicar" | "Considerar" | "Descartar",\n'
+                '      "verdict": "Apply" | "Consider" | "Discard",\n'
                 '      "match_highlights": ["...", "..."],\n'
                 '      "gaps": ["...", "..."],\n'
                 '      "reasoning": "..."\n'
                 "    }\n"
                 "  ]\n"
                 "}\n\n"
-                "Ordená las evaluaciones por score descendente (mayor primero)."
+                "Sort evaluations by score descending (highest first)."
             ),
             expected_output=(
-                "Confirmación de que jobs_evaluated.json fue guardado correctamente."
+                "Confirmation that jobs_evaluated.json was saved successfully."
             ),
             agent=formatter,
             context=[evaluate_task],

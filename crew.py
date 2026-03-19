@@ -15,17 +15,17 @@ class JobScoutCrew:
     def crew(self) -> Crew:
 
         scout = Agent(
-            role="Job Scout especializado en tecnología",
+            role="Tech Job Scout",
             goal=(
-                "Encontrar las mejores ofertas de trabajo remotas en tecnología "
-                "para un Senior Frontend Engineer / Engineering Manager con 10 años "
-                "de experiencia en React, TypeScript y Python."
+                "Find the best remote tech job listings "
+                "for a Senior Frontend Engineer / Engineering Manager with 10+ years "
+                "of experience in React, TypeScript, and Python."
             ),
             backstory=(
-                "Sos un headhunter experto en el mercado tech global. "
-                "Conocés exactamente dónde buscar las mejores oportunidades remotas "
-                "y sabés filtrar el ruido para encontrar roles de alta calidad. "
-                "Siempre buscás en múltiples fuentes y consolidás resultados sin duplicados."
+                "You are an expert headhunter in the global tech market. "
+                "You know exactly where to find the best remote opportunities "
+                "and how to filter out the noise to surface high-quality roles. "
+                "You always search multiple sources and consolidate results without duplicates."
             ),
             tools=[search_tool],
             llm=llm,
@@ -33,15 +33,15 @@ class JobScoutCrew:
         )
 
         formatter = Agent(
-            role="Analista de datos de empleo",
+            role="Job Data Analyst",
             goal=(
-                "Estructurar y limpiar los datos de ofertas de trabajo en un "
-                "formato JSON consistente y listo para guardar."
+                "Structure and clean job listing data into a "
+                "consistent JSON format ready to be saved."
             ),
             backstory=(
-                "Sos meticuloso con los datos. Tomás información cruda de búsquedas "
-                "y la transformás en registros estructurados y limpios, "
-                "eliminando duplicados y completando campos faltantes cuando es posible."
+                "You are meticulous with data. You take raw search results "
+                "and transform them into clean, structured records, "
+                "removing duplicates and filling in missing fields where possible."
             ),
             tools=[save_tool],
             llm=llm,
@@ -50,44 +50,52 @@ class JobScoutCrew:
 
         search_task = Task(
             description=(
-                "Buscá ofertas de trabajo remotas publicadas recientemente (últimos 7 días) "
-                "para los siguientes perfiles:\n"
-                "1. Senior Frontend Engineer (React, TypeScript)\n"
-                "2. Frontend React Engineer (remote)\n"
-                "3. Engineering Manager frontend\n"
-                "4. Full Stack Engineer React Python (remote)\n\n"
-                "Fuentes a consultar:\n"
+                "Search for EXCLUSIVELY REMOTE (100% remote, work from anywhere) job listings "
+                "published recently (last 7 days) for the following profiles:\n"
+                "1. Senior Frontend Engineer (React, TypeScript) remote\n"
+                "2. Frontend React Engineer remote\n"
+                "3. Engineering Manager frontend remote\n"
+                "4. Full Stack Engineer React Python remote\n\n"
+                "IMPORTANT: Discard any hybrid or on-site listings. "
+                "Only include positions where you can work 100% remotely from anywhere.\n\n"
+                "Sources to check:\n"
                 "- LinkedIn Jobs (site:linkedin.com/jobs)\n"
                 "- Remotive (site:remotive.com)\n"
                 "- YCombinator Jobs (site:ycombinator.com/jobs)\n"
+                "- We Work Remotely (site:weworkremotely.com)\n"
+                "- Remote OK (site:remoteok.com)\n"
+                "- Wellfound / AngelList (site:wellfound.com/jobs)\n"
+                "- Himalayas (site:himalayas.app/jobs)\n"
+                "- Greenhouse ATS (site:boards.greenhouse.io)\n"
+                "- Lever ATS (site:jobs.lever.co)\n"
                 "- Chess.com careers (site:ats.rippling.com/chess OR site:rippling.com chess.com jobs)\n\n"
-                "Para cada oferta encontrada, extraé:\n"
-                "- Título del puesto\n"
-                "- Empresa\n"
-                "- URL de la oferta\n"
-                "- Fuente (LinkedIn/Remotive/YC/Chess.com/otro)\n"
-                "- Tecnologías mencionadas\n"
-                "- Rango salarial (si está disponible)\n"
-                "- Si es 100% remoto\n"
-                "- Fecha de publicación aproximada\n"
-                "- Breve descripción (1-2 oraciones)\n\n"
-                "Buscá al menos 15-20 ofertas en total entre todas las fuentes. "
-                "La fecha de hoy es {search_date}."
+                "For each listing found, extract:\n"
+                "- Job title\n"
+                "- Company\n"
+                "- Job URL\n"
+                "- Source (LinkedIn/Remotive/YC/We Work Remotely/Remote OK/Wellfound/Himalayas/Greenhouse/Lever/Chess.com/other)\n"
+                "- Technologies mentioned\n"
+                "- Salary range (if available)\n"
+                "- Whether it is 100% remote\n"
+                "- Approximate posting date\n"
+                "- Short description (1-2 sentences)\n\n"
+                "Find at least 25-35 listings in total across all sources. "
+                "Today's date is {search_date}."
             ),
             expected_output=(
-                "Una lista detallada de todas las ofertas encontradas con todos "
-                "los campos solicitados para cada una."
+                "A detailed list of all listings found with all "
+                "requested fields for each one."
             ),
             agent=scout,
         )
 
         format_and_save_task = Task(
             description=(
-                "Tomá los resultados de la búsqueda y:\n"
-                "1. Eliminá duplicados (mismo puesto en misma empresa)\n"
-                "2. Normalizá los datos en el formato JSON especificado\n"
-                "3. Guardá el archivo final usando la herramienta SaveJobsTool\n\n"
-                "Formato requerido para cada job:\n"
+                "Take the search results and:\n"
+                "1. Remove duplicates (same role at same company)\n"
+                "2. Normalize data into the specified JSON format\n"
+                "3. Save the final file using SaveJobsTool\n\n"
+                "Required format for each job:\n"
                 "{\n"
                 '  "title": "Senior Frontend Engineer",\n'
                 '  "company": "Acme Corp",\n'
@@ -97,18 +105,18 @@ class JobScoutCrew:
                 '  "salary": "$120k-$160k",\n'
                 '  "remote": true,\n'
                 '  "posted_date": "2024-03-15",\n'
-                '  "description": "Breve descripción del rol"\n'
+                '  "description": "Short description of the role"\n'
                 "}\n\n"
-                "El archivo final debe tener esta estructura:\n"
+                "The final file must have this structure:\n"
                 "{\n"
                 '  "search_date": "{search_date}",\n'
-                '  "total": <número>,\n'
-                '  "jobs": [<lista de jobs>]\n'
+                '  "total": <number>,\n'
+                '  "jobs": [<list of jobs>]\n'
                 "}"
             ),
             expected_output=(
-                "Confirmación de que el archivo jobs_output.json fue guardado "
-                "exitosamente con todos los trabajos estructurados."
+                "Confirmation that jobs_output.json was saved "
+                "successfully with all structured jobs."
             ),
             agent=formatter,
             context=[search_task],

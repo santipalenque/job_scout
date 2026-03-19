@@ -37,9 +37,9 @@ function techColor(t: string) {
 }
 
 const VERDICT = {
-  Aplicar:    { badge: 'bg-green-100 text-green-700',   ring: 'ring-green-300',  dot: 'bg-green-500',  label: 'Apply' },
-  Considerar: { badge: 'bg-yellow-100 text-yellow-700', ring: 'ring-yellow-300', dot: 'bg-yellow-400', label: 'Consider' },
-  Descartar:  { badge: 'bg-red-100 text-red-600',       ring: 'ring-red-300',    dot: 'bg-red-400',    label: 'Skip' },
+  Apply:    { badge: 'bg-green-100 text-green-700',   ring: 'ring-green-300',  dot: 'bg-green-500',  label: 'Apply' },
+  Consider: { badge: 'bg-yellow-100 text-yellow-700', ring: 'ring-yellow-300', dot: 'bg-yellow-400', label: 'Consider' },
+  Discard:  { badge: 'bg-red-100 text-red-600',       ring: 'ring-red-300',    dot: 'bg-red-400',    label: 'Skip' },
 }
 
 function scoreColor(n: number) {
@@ -116,7 +116,7 @@ function JobCard({ job }: { job: Job }) {
       <div className="flex items-center justify-between mt-auto pt-2 border-t border-gray-100">
         <div className="flex items-center gap-3 text-xs text-gray-400">
           {job.remote && <span>🌐 Remote</span>}
-          {job.salary !== 'No especificado' && (
+          {job.salary !== 'Not specified' && (
             <span className="text-green-600 font-medium">{job.salary}</span>
           )}
           <span>{job.posted_date}</span>
@@ -132,6 +132,7 @@ function JobsTab() {
   const [selectedSource, setSelectedSource] = useState('All')
   const [selectedTech, setSelectedTech] = useState('All')
   const [selectedVerdict, setSelectedVerdict] = useState('All')
+  const [remoteOnly, setRemoteOnly] = useState(true)
 
   const sources = useMemo(() => ['All', ...Array.from(new Set(jobsData.jobs.map(j => j.source))).sort()], [])
   const techs = useMemo(() => ['All', ...Array.from(new Set(jobsData.jobs.flatMap(j => j.technologies))).sort()], [])
@@ -144,20 +145,21 @@ function JobsTab() {
         (q === '' || job.title.toLowerCase().includes(q) || job.company.toLowerCase().includes(q)) &&
         (selectedSource === 'All' || job.source === selectedSource) &&
         (selectedTech === 'All' || job.technologies.includes(selectedTech)) &&
+        (!remoteOnly || job.remote) &&
         (selectedVerdict === 'All' || (
-          selectedVerdict === 'Apply'     && ev?.verdict === 'Aplicar' ||
-          selectedVerdict === 'Consider'  && ev?.verdict === 'Considerar' ||
-          selectedVerdict === 'Skip'      && ev?.verdict === 'Descartar'
+          selectedVerdict === 'Apply'    && ev?.verdict === 'Apply' ||
+          selectedVerdict === 'Consider' && ev?.verdict === 'Consider' ||
+          selectedVerdict === 'Skip'     && ev?.verdict === 'Discard'
         ))
       )
     })
-  }, [search, selectedSource, selectedTech, selectedVerdict])
+  }, [search, selectedSource, selectedTech, selectedVerdict, remoteOnly])
 
   return (
     <>
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-8">
         <StatCard label="Total listings" value={jobsData.total} />
-        <StatCard label="With salary" value={jobsData.jobs.filter(j => j.salary !== 'No especificado').length} />
+        <StatCard label="With salary" value={jobsData.jobs.filter(j => j.salary !== 'Not specified').length} />
         <StatCard label="Sources" value={new Set(jobsData.jobs.map(j => j.source)).size} />
         <StatCard label="100% Remote" value={jobsData.jobs.filter(j => j.remote).length} />
       </div>
@@ -183,6 +185,16 @@ function JobsTab() {
             </button>
           ))}
         </div>
+        <button
+          onClick={() => setRemoteOnly(r => !r)}
+          className={`flex items-center gap-2 px-3 py-2 rounded-lg border text-sm font-medium transition-colors ${
+            remoteOnly
+              ? 'bg-blue-600 text-white border-blue-600'
+              : 'bg-white text-gray-600 border-gray-200 hover:bg-gray-50'
+          }`}
+        >
+          🌐 Remote only
+        </button>
       </div>
 
       <p className="text-sm text-gray-400 mb-4">Showing {filtered.length} of {jobsData.total}</p>
@@ -257,16 +269,24 @@ function EvalCard({ ev }: { ev: Evaluation }) {
 function EvaluationsTab() {
   const [filter, setFilter] = useState<'All' | 'Apply' | 'Consider' | 'Skip'>('All')
   const [search, setSearch] = useState('')
+  const [remoteOnly, setRemoteOnly] = useState(true)
+
+  // Build a url→remote lookup from jobs
+  const remoteByUrl = useMemo(() =>
+    new Map(jobsData.jobs.map(j => [j.url, j.remote])), [])
 
   const filtered = useMemo(() => evalData.evaluations.filter(ev => {
     const q = search.toLowerCase()
     const verdictMatch =
       filter === 'All' ||
-      (filter === 'Apply'   && ev.verdict === 'Aplicar') ||
-      (filter === 'Consider'&& ev.verdict === 'Considerar') ||
-      (filter === 'Skip'    && ev.verdict === 'Descartar')
-    return verdictMatch && (q === '' || ev.title.toLowerCase().includes(q) || ev.company.toLowerCase().includes(q))
-  }), [filter, search])
+      (filter === 'Apply'    && ev.verdict === 'Apply') ||
+      (filter === 'Consider' && ev.verdict === 'Consider') ||
+      (filter === 'Skip'     && ev.verdict === 'Discard')
+    const isRemote = remoteByUrl.get(ev.url) ?? true
+    return verdictMatch &&
+      (!remoteOnly || isRemote) &&
+      (q === '' || ev.title.toLowerCase().includes(q) || ev.company.toLowerCase().includes(q))
+  }), [filter, search, remoteOnly, remoteByUrl])
 
   const { summary } = evalData
 
@@ -292,6 +312,16 @@ function EvaluationsTab() {
             </button>
           ))}
         </div>
+        <button
+          onClick={() => setRemoteOnly(r => !r)}
+          className={`flex items-center gap-2 px-3 py-2 rounded-lg border text-sm font-medium transition-colors ${
+            remoteOnly
+              ? 'bg-blue-600 text-white border-blue-600'
+              : 'bg-white text-gray-600 border-gray-200 hover:bg-gray-50'
+          }`}
+        >
+          🌐 Remote only
+        </button>
       </div>
 
       <p className="text-sm text-gray-400 mb-4">Showing {filtered.length} listings</p>

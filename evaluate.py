@@ -7,9 +7,9 @@ load_dotenv()
 
 
 def run():
-    # Cargar ofertas
+    # Load listings
     if not os.path.exists("jobs_output.json"):
-        print("❌ No se encontró jobs_output.json. Corré primero: uv run python main.py")
+        print("❌ jobs_output.json not found. Run first: uv run python main.py")
         return
 
     with open("jobs_output.json", encoding="utf-8") as f:
@@ -17,20 +17,20 @@ def run():
 
     jobs = jobs_data.get("jobs", [])
     if not jobs:
-        print("❌ No hay ofertas en jobs_output.json")
+        print("❌ No listings found in jobs_output.json")
         return
 
-    # Cargar perfil
+    # Load profile
     if not os.path.exists("profile.json"):
-        print("❌ No se encontró profile.json")
+        print("❌ profile.json not found")
         return
 
     with open("profile.json", encoding="utf-8") as f:
         profile = json.load(f)
 
-    print(f"\n🧠 Job Evaluator iniciando...")
-    print(f"   Ofertas a evaluar: {len(jobs)}")
-    print(f"   Candidato: {profile['name']}\n")
+    print(f"\n🧠 Job Evaluator starting...")
+    print(f"   Listings to evaluate: {len(jobs)}")
+    print(f"   Candidate: {profile['name']}\n")
 
     JobEvaluatorCrew().crew(jobs=jobs, profile=profile).kickoff()
 
@@ -47,19 +47,19 @@ def run():
         with open("jobs_evaluated.json", "w", encoding="utf-8") as f:
             json.dump(result, f, ensure_ascii=False, indent=2)
 
-    print("\n✅ Evaluación completada.")
+    print("\n✅ Evaluation complete.")
 
     if os.path.exists("jobs_evaluated.json"):
         with open("jobs_evaluated.json", encoding="utf-8") as f:
             result = json.load(f)
 
         summary = result.get("summary", {})
-        print(f"\n📊 Resumen:")
-        print(f"   Aplicar:     {summary.get('apply', 0)}")
-        print(f"   Considerar:  {summary.get('consider', 0)}")
-        print(f"   Descartar:   {summary.get('discard', 0)}")
-        print(f"   Score prom:  {summary.get('avg_score', '-')}")
-        print(f"\n📁 Guardado en: jobs_evaluated.json")
+        print(f"\n📊 Summary:")
+        print(f"   Apply:     {summary.get('apply', 0)}")
+        print(f"   Consider:  {summary.get('consider', 0)}")
+        print(f"   Discard:   {summary.get('discard', 0)}")
+        print(f"   Avg score: {summary.get('avg_score', '-')}")
+        print(f"\n📁 Saved to: jobs_evaluated.json")
 
 
 if __name__ == "__main__":

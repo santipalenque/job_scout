@@ -22,7 +22,7 @@ export interface Evaluation {
   url: string
   source: string
   score: number
-  verdict: 'Aplicar' | 'Considerar' | 'Descartar'
+  verdict: 'Apply' | 'Consider' | 'Discard'
   match_highlights: string[]
   gaps: string[]
   reasoning: string
